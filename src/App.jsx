@@ -4,6 +4,12 @@ import { FaWhatsapp } from 'react-icons/fa'
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [videoLoading, setVideoLoading] = useState({
+    video1: true,
+    video2: true,
+    video3: true,
+    video4: true
+  })
 
   return (
     <>
@@ -73,38 +79,32 @@ function App() {
         </section>
         <section id="works" className="works-section">
           <div className="video-grid">
-            <div className="video-container">
-              <iframe
-                src="https://player.vimeo.com/video/1118389483"
-                frameBorder="0"
-                allow="autoplay; fullscreen"
-                allowFullScreen
-              ></iframe>
-            </div>
-            <div className="video-container">
-              <iframe
-                src="https://player.vimeo.com/video/1118389323"
-                frameBorder="0"
-                allow="autoplay; fullscreen"
-                allowFullScreen
-              ></iframe>
-            </div>
-            <div className="video-container">
-              <iframe
-                src="https://player.vimeo.com/video/1118389343"
-                frameBorder="0"
-                allow="autoplay; fullscreen"
-                allowFullScreen
-              ></iframe>
-            </div>
-            <div className="video-container">
-              <iframe
-                src="https://player.vimeo.com/video/1118388982"
-                frameBorder="0"
-                allow="autoplay; fullscreen"
-                allowFullScreen
-              ></iframe>
-            </div>
+            {[
+              'video/1118389483',
+              'video/1118389323',
+              'video/1118389343',
+              'video/1118388982'
+            ].map((videoId, index) => (
+              <div className="video-container" key={videoId}>
+                {videoLoading[`video${index + 1}`] && (
+                  <div className="video-loader">Loading...</div>
+                )}
+                <iframe
+                  src={`https://player.vimeo.com/${videoId}`}
+                  frameBorder="0"
+                  allow="autoplay; fullscreen"
+                  allowFullScreen
+                  onLoad={() => setVideoLoading(prev => ({
+                    ...prev,
+                    [`video${index + 1}`]: false
+                  }))}
+                  onError={(e) => {
+                    console.error(`Video ${index + 1} failed to load`)
+                    e.target.src = e.target.src // Attempt to reload
+                  }}
+                />
+              </div>
+            ))}
           </div>
         </section>
         <section id="contact" className="contact-section">
